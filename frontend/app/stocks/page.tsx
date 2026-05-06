@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1"
 
 type FishType = { id: string; name: string }
 type Stock = {
@@ -157,7 +157,6 @@ export default function StocksPage() {
 
       {!loading && stocks.length === 0 && !error && (
         <div className="text-center py-16 text-gray-400">
-          <p className="text-5xl mb-3">🐟</p>
           <p className="font-semibold text-gray-600 dark:text-gray-300">Tidak ada stok tersedia</p>
           <p className="text-sm mt-1">Belum ada ikan untuk jenis ini</p>
         </div>

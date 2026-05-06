@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1"
 
 type FishType = {
   id: string
@@ -98,17 +98,7 @@ export default function FishTypesPage() {
               />
             </div>
             <div>
-              <label className="text-sm font-semibold block mb-1">URL Gambar</label>
-              <input
-                type="text"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                placeholder="contoh: /images/tuna.png"
-                className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-semibold block mb-1">Deskripsi</label>
+              <label className="text-sm font-semibold block mb-1">Deskripsi (opsional)</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -134,7 +124,6 @@ export default function FishTypesPage() {
 
       {!loading && fishTypes.length === 0 && (
         <div className="text-center py-16 text-gray-400">
-          <p className="text-5xl mb-3">🐟</p>
           <p className="font-semibold text-gray-600 dark:text-gray-300">Belum ada jenis ikan</p>
           <p className="text-sm mt-1">Klik + Tambah untuk menambahkan</p>
         </div>

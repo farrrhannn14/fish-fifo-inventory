@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1"
 
 type ColdStorage = {
   id: string
@@ -98,12 +98,12 @@ export default function ColdStoragesPage() {
               />
             </div>
             <div>
-              <label className="text-sm font-semibold block mb-1">Label Lokasi</label>
+              <label className="text-sm font-semibold block mb-1">Deskripsi Lokasi</label>
               <input
                 type="text"
                 value={locationLabel}
                 onChange={(e) => setLocationLabel(e.target.value)}
-                placeholder="contoh: Zona A - Rak 1"
+                placeholder="contoh: Zona A Rak 1 Ruang Depan"
                 className="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm"
               />
             </div>
@@ -134,7 +134,6 @@ export default function ColdStoragesPage() {
 
       {!loading && coldStorages.length === 0 && (
         <div className="text-center py-16 text-gray-400">
-          <p className="text-5xl mb-3">🏭</p>
           <p className="font-semibold text-gray-600 dark:text-gray-300">Belum ada lokasi penyimpanan</p>
           <p className="text-sm mt-1">Klik + Tambah untuk menambahkan</p>
         </div>
@@ -153,7 +152,7 @@ export default function ColdStoragesPage() {
               <p className="font-bold">{cold.name}</p>
               {cold.location_label && (
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                  📍 {cold.location_label}
+                  {cold.location_label}
                 </p>
               )}
               {cold.description && (
